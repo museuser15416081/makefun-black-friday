@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swoop — Black Friday 2026 deal finder</title>
+  <meta name="description" content="Forty Black Friday 2026 deals checked by hand at Best Buy, Walmart, Target, Home Depot, Dick's, Macy's and GameStop.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#/" aria-label="Swoop home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Swoop</span>
+      </a>
+      <div class="masthead-copy">
+        <p class="eyebrow">Black Friday 2026 — deals checked 28 Nov 2026</p>
+        <h1>Black Friday deals that are actually good.</h1>
+        <p class="standfirst">Forty hand-checked deals at seven US stores. We list the sale price, the usual price and the evidence behind every verdict, so you can skip the fake markdowns.</p>
+      </div>
+      <div class="stats" aria-label="Deal summary">
+        <div class="stat"><strong id="stat-deals">40</strong><span>deals</span></div>
+        <div class="stat"><strong id="stat-stores">7</strong><span>stores</span></div>
+        <div class="stat"><strong id="stat-strong">26</strong><span>strong deals</span></div>
+        <div class="stat"><strong id="stat-best">67%</strong><span>biggest cut</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="finder" id="finder" aria-label="Deal finder">
+      <div class="controls">
+        <div class="search-row">
+          <label class="search-box">
+            <span class="visually-hidden">Search deals</span>
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <input id="search" type="search" placeholder="Search a product or store — try AirPods, Dyson, Target" autocomplete="off">
+          </label>
+          <button id="clear-filters" class="clear-button" type="button" hidden>Reset filters</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+          <label class="select-wrap">
+            <span>Store</span>
+            <select id="store-filter"></select>
+          </label>
+          <label class="select-wrap">
+            <span>Minimum discount</span>
+            <select id="discount-filter">
+              <option value="0">Any discount</option>
+              <option value="20">20% or more</option>
+              <option value="30">30% or more</option>
+              <option value="40">40% or more</option>
+              <option value="50">50% or more</option>
+            </select>
+          </label>
+          <label class="select-wrap">
+            <span>Sort by</span>
+            <select id="sort-order">
+              <option value="best">Best deals first</option>
+              <option value="discount">Biggest discount</option>
+              <option value="price">Lowest price</option>
+              <option value="verdict">Best verdict</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <p id="results-count" aria-live="polite">Showing 40 deals</p>
+        <p class="results-note">Checked at the store on 28 Nov 2026. Prices can move — confirm before you buy.</p>
+      </div>
+
+      <div id="deal-grid" class="deal-grid"></div>
+      <p id="empty-state" class="empty-state" hidden>No deals match those filters. <button type="button" id="empty-reset">Clear the filters</button> and try again.</p>
+    </section>
+
+    <section id="detail" class="detail" aria-label="Deal detail" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Swoop</strong> — an independent Black Friday deal finder. No affiliate links, no sponsored slots.</p>
+    <p>Prices and links were read on the store pages named on each deal between 07:47 and 07:56 WIB on 28 Nov 2026. Retail prices change without notice; the store's checkout price is the one that counts.</p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
